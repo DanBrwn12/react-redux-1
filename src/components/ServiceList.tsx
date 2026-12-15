@@ -1,12 +1,15 @@
 import { useDispatch, useSelector } from 'react-redux';
-import type { RootState, Service } from '../types';
+
+import type { Service } from '../types';
+import { selectFilteredServices } from '../store/selectors';
+
+import SearchFilter from './SearchFilter';
+import FilterStats from './FilterStats';
 
 function ServiceList() {
   const dispatch = useDispatch();
 
-  const services = useSelector((state: RootState) => {
-    return state.services.items;
-  });
+  const services = useSelector(selectFilteredServices);
 
   function handleEdit(service: Service) {
     dispatch({
@@ -30,11 +33,13 @@ function ServiceList() {
     <section className="service-list">
       <div className="list-header">
         <h2>Список услуг</h2>
-
-        <p>Всего услуг: {services.length}</p>
       </div>
 
-      {services.length === 0 && <p>Пока нет услуг.</p>}
+      <SearchFilter />
+
+      <FilterStats />
+
+      {services.length === 0 && <p className="empty-list">Услуги не найдены</p>}
 
       <ul>
         {services.map((service) => (

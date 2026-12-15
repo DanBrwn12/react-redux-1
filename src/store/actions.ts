@@ -40,4 +40,13 @@ export type AppAction =
         field: 'name' | 'price';
         error: string;
       };
+    }
+  | {
+      type: 'SET_SEARCH_TERM';
+      payload: {
+        searchTerm: string;
+      };
+    }
+  | {
+      type: 'CLEAR_SEARCH';
     };

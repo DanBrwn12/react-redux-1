@@ -14,6 +14,10 @@ export interface RootState {
     items: Service[];
   };
 
+  filter: {
+    searchTerm: string;
+  };
+
   form: {
     name: string;
     price: string;

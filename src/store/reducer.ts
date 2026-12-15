@@ -6,6 +6,10 @@ const initialState: RootState = {
     items: [],
   },
 
+  filter: {
+    searchTerm: '',
+  },
+
   form: {
     name: '',
     price: '',
@@ -119,6 +123,22 @@ export function rootReducer(state: RootState = initialState, action: AppAction):
             ...state.form.errors,
             price: action.payload.error,
           },
+        },
+      };
+
+    case 'SET_SEARCH_TERM':
+      return {
+        ...state,
+        filter: {
+          searchTerm: action.payload.searchTerm,
+        },
+      };
+
+    case 'CLEAR_SEARCH':
+      return {
+        ...state,
+        filter: {
+          searchTerm: '',
         },
       };
 
